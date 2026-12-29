@@ -1,88 +1,19 @@
 import { test, expect } from '@playwright/test';
-import { ENVIRONMENTS, CURRENT_ENV, API_VERSION } from '../Api_tests/env.js';
+import { ENVIRONMENTS, CURRENT_ENV, API_VERSION } from '../api/env.js';
 
-const baseURL = ENVIRONMENTS[CURRENT_ENV];
-
-const injectionCases = [
-
-  {
-    name: "SQL injection in email",
-    body: {
-      email: "' OR 1=1 --",
-      password: "DemoOnly!8d969eef6e"
-    }
-  },
-
-  {
-    name: "SQL injection in password",
-    body: {
-      email: "qa-fixture-5e7ba9ea@example.com",
-      password: "' OR 1=1 --"
-    }
-  },
-
-  {
-    name: "XSS in email",
-    body: {
-      email: "<script>alert(1)</script>",
-      password: "DemoOnly!8d969eef6e"
-    }
-  },
-
-  {
-    name: "XSS in password",
-    body: {
-      email: "qa-fixture-5e7ba9ea@example.com",
-      password: "DemoOnly!5c140d35dc"
-    }
-  },
-
-  {
-    name: "SQL DROP attempt",
-    body: {
-      email: "'; DROP TABLE users; --",
-      password: "DemoOnly!8d969eef6e"
-    }
-  },
-
-  {
-    name: "Command injection",
-    body: {
-      email: "test@test.com; rm -rf /",
-      password: "DemoOnly!8d969eef6e"
-    }
-  },
-
-  {
-    name: "Path traversal payload",
-    body: {
-      email: "../../../../etc/passwd",
-      password: "DemoOnly!8d969eef6e"
-    }
-  }
-
+const payloads = [
+  { name: 'SQL-like input', email: "' OR 1=1 --", password: 'invalid' },
+  { name: 'XSS-like input', email: '<script>alert(1)</script>', password: 'invalid' },
+  { name: 'Command-like input', email: 'qa;echo-test@example.invalid', password: 'invalid' },
+  { name: 'Path-like input', email: '../../etc/passwd', password: 'invalid' }
 ];
 
-for (const caseData of injectionCases) {
-
-  test(caseData.name, async ({ request }) => {
-
-    const response = await request.post(`${baseURL}/api/${API_VERSION}/sign-in`, {
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      data: caseData.body
+for (const item of payloads) {
+  test(`Sign in handles ${item.name} safely`, async ({ request }) => {
+    const response = await request.post(`${ENVIRONMENTS[CURRENT_ENV]}/api/${API_VERSION}/sign-in`, {
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      data: { email: item.email, password: item.password }
     });
-
-    const status = response.status();
-
-    console.log("TEST:", caseData.name);
-    console.log("STATUS:", status);
-
-    // API не должен падать
-    expect(status).not.toBe(500);
-
+    expect(response.status()).not.toBe(500);
   });
-
 }

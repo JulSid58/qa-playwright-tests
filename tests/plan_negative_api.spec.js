@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { ENVIRONMENTS, CURRENT_ENV, API_VERSION } from '../Api_tests/env.js';
+import { ENVIRONMENTS, CURRENT_ENV, API_VERSION } from '../api/env.js';
 
 test('Plan without token', async ({ request }) => {
 

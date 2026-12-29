@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { ENVIRONMENTS, CURRENT_ENV } from '../Api_tests/env.js';
+import { ENVIRONMENTS, CURRENT_ENV } from '../api/env.js';
 import { login } from '../helpers/login.js';
 
 const API_VERSION = "v3";
@@ -11,7 +11,7 @@ test(`Fast route API ${API_VERSION}`, async ({ request }) => {
   // --- LOGIN ---
   const token = await login(request);
 
-  console.log("TOKEN:", token);
+  
 
   // --- FAST ROUTE ---
   const response = await request.post(`${baseURL}/api/${API_VERSION}/fast-route`, {
@@ -31,8 +31,7 @@ test(`Fast route API ${API_VERSION}`, async ({ request }) => {
 
   const body = await response.json();
 
-  console.log("FAST ROUTE RESPONSE:");
-  console.log(JSON.stringify(body, null, 2));
+  
 
   // --- ПРОВЕРКИ ---
 

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { ENVIRONMENTS, CURRENT_ENV, API_VERSION } from '../Api_tests/env.js';
+import { ENVIRONMENTS, CURRENT_ENV, API_VERSION } from '../api/env.js';
 import { login } from '../helpers/login.js';
 
 test(`Plan API v${API_VERSION}`, async ({ request }) => {
@@ -8,7 +8,7 @@ test(`Plan API v${API_VERSION}`, async ({ request }) => {
 
   // --- LOGIN ---
   const token = await login(request);
-  console.log("TOKEN:", token);
+  
 
   // --- PLAN ---
   const planResponse = await request.get(`${baseURL}/api/${API_VERSION}/plan`, {
@@ -28,8 +28,7 @@ test(`Plan API v${API_VERSION}`, async ({ request }) => {
 
   const planBody = await planResponse.json();
 
-  console.log("PLAN RESPONSE:");
-  console.log(JSON.stringify(planBody, null, 2));
+  
 
   // --- ПРОВЕРКИ ---
 

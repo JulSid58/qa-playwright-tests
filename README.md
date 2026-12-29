@@ -1,35 +1,22 @@
-# QA Automation Engineer | Playwright
+# Playwright API and UI tests (legacy)
 
-Automation project covering UI and API testing.
+The actively maintained version of these examples is in my [QA Automation Portfolio](https://github.com/JulSid58/qa-automation-portfolio/tree/main/playwright). Start there for the current test coverage and setup.
 
-## 🚀 Tech Stack
-- Playwright (JavaScript)
-- Node.js
+This repository retains the earlier project for reference. Its routine API and UI checks use environment variables rather than hardcoded credentials and URLs.
 
-## 🧪 Test Coverage
+## Setup
 
-### API Testing
-- Authentication (sign in / sign up)
-- Subscriptions
-- Servers
-- Fast route
-
-### Negative Testing
-- Invalid inputs
-- Error handling
-
-### Security Testing
-- Input validation
-- Edge cases
-
-## 📂 Project Structure
-
-- tests/ — test cases
-- api/ — API configuration
-- helpers/ — reusable logic
-
-## ▶️ Run tests
+Use only a dedicated, authorized test or staging environment.
 
 ```bash
-npm install
+npm ci
+cp .env.example .env
+# Fill in your own authorized test environment and credentials
+set -a
+source .env
+set +a
+npx playwright install
 npx playwright test
+```
+
+The default test run excludes the old high-volume registration scripts and incomplete Appium experiment. Those files are retained for reference, not part of the runnable suite. Never use production endpoints or real customer accounts. Do not commit the local .env file.

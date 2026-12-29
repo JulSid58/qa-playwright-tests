@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { ENVIRONMENTS, CURRENT_ENV } from '../Api_tests/env.js';
+import { ENVIRONMENTS, CURRENT_ENV } from '../api/env.js';
 
 const API_VERSION = "v3";
 const baseURL = ENVIRONMENTS[CURRENT_ENV];
