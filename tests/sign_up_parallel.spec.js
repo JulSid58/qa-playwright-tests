@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import { test, expect } from '@playwright/test';
 import { ENVIRONMENTS, CURRENT_ENV, API_VERSION } from '../Api_tests/env.js';
 
@@ -11,12 +12,13 @@ test('Sign up race condition (10 parallel registrations)', async ({ request }) =
 
   const baseURL = ENVIRONMENTS[CURRENT_ENV];
 
-  const email = `race10_${Date.now()}@gmail.com`;
+  const email = `race10_${Date.now()}@example.com`;
+  const password = `Qa!${randomBytes(16).toString('hex')}`;
 
   const body = {
     email: email,
-    password: "DemoOnly!8d969eef6e",
-    password_confirmation: "DemoOnly!8d969eef6e",
+    password,
+    password_confirmation: password,
     anonim: false,
     locale: "ru"
   };
