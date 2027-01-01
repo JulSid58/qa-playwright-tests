@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import { test, expect } from '@playwright/test';
 import { ENVIRONMENTS, CURRENT_ENV, API_VERSION } from '../Api_tests/env.js';
 
@@ -9,7 +10,8 @@ test('10 sequential sign-ups', async ({ request }) => {
 
   for (let i = 0; i < 10; i++) {
 
-    const email = `autotest.${Date.now()}.${i}@gmail.com`;
+    const email = `autotest.${Date.now()}.${i}@example.com`;
+    const password = `Qa!${randomBytes(16).toString('hex')}`;
 
     const response = await request.post(`${baseURL}/api/${API_VERSION}/sign-up`, {
       headers: {
@@ -20,8 +22,8 @@ test('10 sequential sign-ups', async ({ request }) => {
       },
       data: {
         email: email,
-        password: "DemoOnly!07480fb9e8",
-        password_confirmation: "DemoOnly!07480fb9e8",
+        password,
+        password_confirmation: password,
         anonim: false,
         ref: "test_ref",
         push_token: "test_push_token",
@@ -30,11 +32,9 @@ test('10 sequential sign-ups', async ({ request }) => {
     });
 
     const status = response.status();
-    const text = await response.text();
 
     console.log("EMAIL:", email);
     console.log("STATUS:", status);
-    console.log("BODY:", text);
 
     expect(status).toBe(200);
 
